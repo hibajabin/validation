@@ -85,6 +85,56 @@ const Validation = () => {
     }
   }
 
+  const handlePasswordFocus = () => {
+  setErrors((prev) => ({
+    ...prev,
+    password: 'Password must be at least 8 characters'
+  }))
+}
+
+const handleBlur = (e) => {
+  const { name, value } = e.target
+  let err = {}
+
+  if (name === 'name' && !value.trim()) {
+    err.name = 'Name is required'
+  }
+
+  if (name === 'email') {
+    if (!value) err.email = 'Email is required'
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
+      err.email = 'Invalid email'
+  }
+
+  if (name === 'country' && !value) {
+    err.country = 'Country is required'
+  }
+
+  if (name === 'phone') {
+    if (!value) err.phone = 'Phone is required'
+    else if (!/^\d{10}$/.test(value))
+      err.phone = 'Phone must be 10 digits'
+  }
+
+  if (name === 'gender' && !form.gender) {
+    err.gender = 'Select gender'
+  }
+
+  if (name === 'password') {
+    if (!value) err.password = 'Password is required'
+    else if (value.length < 8)
+      err.password = 'Password must be at least 8 characters'
+  }
+
+  if (name === 'confirmpassword') {
+    if (value !== form.password)
+      err.confirmpassword = 'Passwords do not match'
+  }
+
+  setErrors((prev) => ({ ...prev, ...err }))
+}
+
+
   return (
     <>
       <div className='bg'>
@@ -96,33 +146,33 @@ const Validation = () => {
           <div className='formbody'>
             <div className='content'>
               <form onSubmit={handleSubmit}>
-                <input type="text" className='box' name='name' placeholder='Name' onChange={handleChange} />
+                <input type="text" className='box' name='name' placeholder='Name' onChange={handleChange} onBlur={handleBlur} />
                 <span><p>{errors.name}</p></span>
 
-                <input type="text" className='box' name='email' placeholder='Email address' onChange={handleChange} />
+                <input type="text" className='box' name='email' placeholder='Email address' onChange={handleChange} onBlur={handleBlur} />
                 <span><p>{errors.email}</p></span>
 
-                <input type="text" className='box' name='country' placeholder='Country' onChange={handleChange} />
+                <input type="text" className='box' name='country' placeholder='Country' onChange={handleChange} onBlur={handleBlur}/>
                 <span><p>{errors.country}</p></span>
 
-                <input type="text" className='box' name='phone' placeholder='Phone' onChange={handleChange} />
+                <input type="number" className='box' name='phone' placeholder='Phone' onChange={handleChange} onBlur={handleBlur}/>
                 <span><p>{errors.phone}</p></span>
                 <br />
 
-                <input type="radio" name='gender' value='male' onChange={handleChange} /> Male
+                <input type="radio" name='gender' value='male' onChange={handleChange} onBlur={handleBlur}/> Male
                 <input type="radio" name='gender' value='female' className='female' onChange={handleChange} /> Female
                 <span><p>{errors.gender}</p></span>
                 <br />
 
-                <input type="checkbox" value='malayalam' onChange={handleChange} /> Malayalam
-                <input type="checkbox" value='English' className='check' onChange={handleChange} /> English
-                <input type="checkbox" value='Hindi' className='check' onChange={handleChange} /> Hindi
+                <input type="checkbox" value='malayalam' onChange={handleChange} onBlur={handleBlur}/> Malayalam
+                <input type="checkbox" value='English' className='check' onChange={handleChange} onBlur={handleBlur}/> English
+                <input type="checkbox" value='Hindi' className='check' onChange={handleChange} onBlur={handleBlur} /> Hindi
                 <span><p>{errors.language}</p></span>
 
-                <input type="password" className='box' name='password' placeholder='Password' onChange={handleChange} />
+                <input type="password" className='box' name='password' placeholder='Password'  onFocus={handlePasswordFocus} onChange={handleChange} onBlur={handleBlur}/>
                 <span><p>{errors.password}</p></span>
 
-                <input type="password" className='box' name='confirmpassword' placeholder='Confirm password' onChange={handleChange} />
+                <input type="password" className='box' name='confirmpassword' placeholder='Confirm password' onChange={handleChange} onBlur={handleBlur}/>
                 <span><p>{errors.confirmpassword}</p></span>
 
                 <div className='bottom'>
